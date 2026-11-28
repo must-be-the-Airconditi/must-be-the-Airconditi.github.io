@@ -50,7 +50,10 @@ const gh = 'https://github.com/must-be-the-Airconditi';
         localStorage.setItem('me:theme', next);
         paint();
       }
-      if (document.startViewTransition) document.startViewTransition(apply); else apply();
+      if (document.startViewTransition) {
+        root.classList.add('vt');
+        document.startViewTransition(apply).finished.finally(function () { root.classList.remove('vt'); });
+      } else apply();
     });
   })();
 </script>
