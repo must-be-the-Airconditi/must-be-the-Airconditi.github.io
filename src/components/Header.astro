@@ -20,7 +20,7 @@ const gh = 'https://github.com/must-be-the-Airconditi';
   </nav>
   <div class="actions">
     <button id="theme" class="icon-btn" title="Theme">☾</button>
-    <a class="text-btn" href={other} style="display:inline-flex;align-items:center;text-decoration:none">{lang === 'en' ? '中文' : 'EN'}</a>
+    <a class="text-btn" href={other} hreflang={lang === 'en' ? 'zh-CN' : 'en'} lang={lang === 'en' ? 'zh-CN' : 'en'} style="display:inline-flex;align-items:center;text-decoration:none">{lang === 'en' ? '中文' : 'EN'}</a>
   </div>
 </header>
 <script>
@@ -31,6 +31,7 @@ const gh = 'https://github.com/must-be-the-Airconditi';
       var t = document.documentElement.dataset.theme === 'mocha' ? 'mocha' : 'latte';
       // 图标表示「点一下会切到哪」：深色→显示太阳，浅色→显示月亮
       btn.textContent = t === 'mocha' ? '☀' : '☾';
+      btn.setAttribute('aria-pressed', String(t === 'latte'));
       btn.title = t === 'mocha' ? '切换到浅色 Latte' : '切换到深色 Mocha';
       btn.setAttribute('aria-label', btn.title);
     }

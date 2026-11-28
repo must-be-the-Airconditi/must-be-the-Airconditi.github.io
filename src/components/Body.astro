@@ -6,16 +6,17 @@ const { lang } = Astro.props;
 const tr = t(lang);
 const gh = 'https://github.com/must-be-the-Airconditi';
 const projects = [
-  { name: 'mc-motd', href: `${gh}/mc-motd`, site: 'https://must-be-the-airconditi.github.io/mc-motd/', desc: tr('projects.motd.d'), lang: 'JavaScript · JavaFX · Kotlin' },
+  { name: 'mc-motd', href: `${gh}/mc-motd`, site: 'https://must-be-the-airconditi.github.io/mc-motd/', desc: tr('projects.motd.d'), lang: 'JavaScript · JavaFX · Kotlin', note: tr('projects.motd.note') },
   { name: 'from-terminal-to-Minecraft', href: `${gh}/from-terminal-to-Minecraft`, desc: tr('projects.ftm.d'), lang: 'Python' },
   { name: 'dotfiles', href: `${gh}/dotfiles`, desc: tr('projects.dotfiles.d'), lang: 'Shell' },
   { name: 'awesome-minecraft', href: `${gh}/awesome-minecraft`, desc: tr('projects.awesome.d'), lang: 'Markdown' },
 ];
 const stack = ['Python', 'Shell', 'JavaScript', 'TypeScript', 'Kotlin', 'Java', 'JavaFX', 'Astro', 'Arch Linux', 'Git', 'GitHub Actions', 'Minecraft'];
 ---
-<main>
+<main id="main">
   <section class="me">
-    <img class="avatar" src="https://avatars.githubusercontent.com/u/273767353?v=4" alt="avatar" />
+    <img class="avatar" src="/avatar.png" srcset="/avatar.webp 160w, /avatar.png 320w" sizes="112px"
+         width="112" height="112" alt="must-be-the-Airconditi" decoding="async" fetchpriority="high" />
     <h1>{tr('hero.hello')} must-be-the-Airconditi</h1>
     <p class="tag">{tr('hero.tagline')}</p>
     <p class="sub">{tr('hero.sub')}</p>
@@ -54,6 +55,7 @@ const stack = ['Python', 'Shell', 'JavaScript', 'TypeScript', 'Kotlin', 'Java', 
         <article class="project">
           <h3><a href={p.href}>{p.name}</a></h3>
           <p>{p.desc}</p>
+          {p.note && <p class="note">{p.note}</p>}
           <div class="meta">
             <span>{p.lang}</span>
             {p.site && <a href={p.site}>{tr('projects.site')}</a>}
