@@ -21,6 +21,7 @@ const zh = {
   'projects.site': '主页',
   'contact.title': '联系',
   'contact.text': '有问题、想提建议，或者只是打个招呼，开 issue 或到 GitHub 找我都行。',
+  'contact.mail': '点一下发邮件（地址做了防抓取处理）',
   'footer.built': '用 Astro 构建 · 托管在 GitHub Pages',
 };
 
@@ -45,6 +46,7 @@ const en: typeof zh = {
   'projects.site': 'site',
   'contact.title': 'Contact',
   'contact.text': 'Questions, suggestions or just say hi — open an issue or find me on GitHub.',
+  'contact.mail': 'Click to write an email (address is obfuscated)',
   'footer.built': 'Built with Astro · hosted on GitHub Pages',
 };
 
