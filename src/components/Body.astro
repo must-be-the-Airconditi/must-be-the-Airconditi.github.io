@@ -70,15 +70,15 @@ const stack = ['Python', 'Shell', 'JavaScript', 'TypeScript', 'Kotlin', 'Java', 
       <p>{tr('contact.text')}</p>
       <p class="chips" style="margin-top:12px">
         <button id="email-btn" class="chip" type="button"
-                data-u="airrconditi_" data-d="outlook.com"
-                title={tr('contact.mail')}>airrconditi_ [at] outlook.com</button>
+                data-e="YWlycmNvbmRpdGlfQG91dGxvb2suY29t"
+                title={tr('contact.mail')}>{tr('contact.reveal')}</button>
         <a class="chip" href={gh}>GitHub</a>
       </p>
       <script>
         (function () {
           var b = document.getElementById('email-btn');
-          var addr = b.dataset.u + '@' + b.dataset.d;
-          // 页面加载后用 JS 把 [at] 还原成真实的 @，静态 HTML 里始终没有完整地址
+          // 地址以 base64 存放，静态 HTML 里既没有 @，也没有用户名/域名明文
+          var addr = atob(b.dataset.e);
           b.textContent = addr;
           b.addEventListener('click', function () {
             window.location.href = 'mailto:' + addr;
