@@ -1,0 +1,39 @@
+---
+import type { Lang } from '../i18n';
+import { t } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = t(lang);
+const other = lang === 'en' ? '/' : '/en/';
+const gh = 'https://github.com/must-be-the-Airconditi';
+---
+<header class="app-bar">
+  <a class="brand" href={lang === 'en' ? '/en/' : '/'}>
+    <img src="https://avatars.githubusercontent.com/u/273767353?v=4" alt="" width="28" height="28" style="border-radius:8px" />
+    <span>must-be-the-Airconditi</span>
+  </a>
+  <nav class="nav">
+    <a href="#projects">{tr('nav.projects')}</a>
+    <a href="#about">{tr('nav.about')}</a>
+    <a href="#contact">{tr('nav.contact')}</a>
+    <a href={gh}>GitHub</a>
+  </nav>
+  <div class="actions">
+    <button id="theme" class="icon-btn" title="Theme">☾</button>
+    <a class="text-btn" href={other} style="display:inline-flex;align-items:center;text-decoration:none">{lang === 'en' ? '中文' : 'EN'}</a>
+  </div>
+</header>
+<script>
+  (function () {
+    var btn = document.getElementById('theme');
+    var themes = ['mocha', 'latte'];
+    function paint() { btn.textContent = document.documentElement.dataset.theme === 'mocha' ? '☾' : '☀'; }
+    paint();
+    btn.addEventListener('click', function () {
+      var next = themes[(themes.indexOf(document.documentElement.dataset.theme) + 1) % themes.length];
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem('me:theme', next);
+      paint();
+    });
+  })();
+</script>

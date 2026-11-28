@@ -1,0 +1,27 @@
+---
+import '../styles/global.css';
+import type { Lang } from '../i18n';
+interface Props { lang: Lang; title: string; desc: string }
+const { lang, title, desc } = Astro.props;
+---
+<!doctype html>
+<html lang={lang === 'en' ? 'en' : 'zh-CN'} data-theme="mocha">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={desc} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={desc} />
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/273767353?v=4" />
+  <link rel="alternate" hreflang="zh-CN" href="/" />
+  <link rel="alternate" hreflang="en" href="/en/" />
+  <script is:inline>
+    (function () {
+      var t = localStorage.getItem('me:theme');
+      if (t) document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body><slot /></body>
+</html>

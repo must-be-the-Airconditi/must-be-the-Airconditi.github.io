@@ -1,0 +1,77 @@
+---
+import type { Lang } from '../i18n';
+import { t } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = t(lang);
+const gh = 'https://github.com/must-be-the-Airconditi';
+const projects = [
+  { name: 'mc-motd', href: `${gh}/mc-motd`, site: 'https://must-be-the-airconditi.github.io/mc-motd/', desc: tr('projects.motd.d'), lang: 'JavaScript · JavaFX · Kotlin' },
+  { name: 'from-terminal-to-Minecraft', href: `${gh}/from-terminal-to-Minecraft`, desc: tr('projects.ftm.d'), lang: 'Python' },
+  { name: 'dotfiles', href: `${gh}/dotfiles`, desc: tr('projects.dotfiles.d'), lang: 'Shell' },
+  { name: 'awesome-minecraft', href: `${gh}/awesome-minecraft`, desc: tr('projects.awesome.d'), lang: 'Markdown' },
+];
+const stack = ['Python', 'Shell', 'JavaScript', 'TypeScript', 'Kotlin', 'Java', 'JavaFX', 'Astro', 'Arch Linux', 'Git', 'GitHub Actions', 'Minecraft'];
+---
+<main>
+  <section class="me">
+    <img class="avatar" src="https://avatars.githubusercontent.com/u/273767353?v=4" alt="avatar" />
+    <h1>{tr('hero.hello')} must-be-the-Airconditi</h1>
+    <p class="tag">{tr('hero.tagline')}</p>
+    <p class="sub">{tr('hero.sub')}</p>
+    <div class="cta">
+      <a class="btn primary" href={gh}>{tr('hero.github')}</a>
+      <a class="btn" href="#projects">{tr('hero.projects')}</a>
+      <a class="btn" href="https://must-be-the-airconditi.github.io/mc-motd/">{tr('hero.motd')}</a>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <h2>{tr('about.title')}</h2>
+    <div class="grid two">
+      <article class="card">
+        <ul class="about-list">
+          <li>{tr('about.1')}</li>
+          <li>{tr('about.2')}</li>
+          <li>{tr('about.3')}</li>
+          <li>{tr('about.4')}</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>{tr('stack.title')}</h3>
+        <div class="chips">
+          {stack.map((s) => <span class="chip">{s}</span>)}
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <h2>{tr('projects.title')}</h2>
+    <div class="projects">
+      {projects.map((p) => (
+        <article class="project">
+          <h3><a href={p.href}>{p.name}</a></h3>
+          <p>{p.desc}</p>
+          <div class="meta">
+            <span>{p.lang}</span>
+            {p.site && <a href={p.site}>{tr('projects.site')}</a>}
+            <a href={p.href}>{tr('projects.link')}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>{tr('contact.title')}</h2>
+    <article class="card">
+      <p>{tr('contact.text')}</p>
+      <pre><code><a href={gh}>{gh}</a></code></pre>
+    </article>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>{tr('footer.built')} · <a href={gh}>GitHub</a></p>
+</footer>
