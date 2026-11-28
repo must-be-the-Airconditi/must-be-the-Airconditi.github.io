@@ -77,8 +77,10 @@ const stack = ['Python', 'Shell', 'JavaScript', 'TypeScript', 'Kotlin', 'Java', 
       <script>
         (function () {
           var b = document.getElementById('email-btn');
+          var addr = b.dataset.u + '@' + b.dataset.d;
+          // 页面加载后用 JS 把 [at] 还原成真实的 @，静态 HTML 里始终没有完整地址
+          b.textContent = addr;
           b.addEventListener('click', function () {
-            var addr = b.dataset.u + '@' + b.dataset.d;
             window.location.href = 'mailto:' + addr;
           });
         })();
