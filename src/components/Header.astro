@@ -39,10 +39,6 @@ const gh = 'https://github.com/must-be-the-Airconditi';
     btn.addEventListener('click', function (ev) {
       var next = themes[(themes.indexOf(document.documentElement.dataset.theme) + 1) % themes.length];
       var root = document.documentElement;
-      // 圆形扩散的圆心取按钮位置
-      var r = btn.getBoundingClientRect();
-      root.style.setProperty('--tx', (r.left + r.width / 2) + 'px');
-      root.style.setProperty('--ty', (r.top + r.height / 2) + 'px');
       root.classList.add('switching');
       setTimeout(function () { root.classList.remove('switching'); }, 360);
       function apply() {
@@ -50,10 +46,7 @@ const gh = 'https://github.com/must-be-the-Airconditi';
         localStorage.setItem('me:theme', next);
         paint();
       }
-      if (document.startViewTransition) {
-        root.classList.add('vt');
-        document.startViewTransition(apply).finished.finally(function () { root.classList.remove('vt'); });
-      } else apply();
+      apply();
     });
   })();
 </script>
