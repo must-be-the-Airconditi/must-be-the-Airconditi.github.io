@@ -42,7 +42,7 @@ const en: typeof zh = {
   'about.4': 'Also listens to music while gaming',
   'stack.title': 'Stack',
   'projects.title': 'Projects',
-  'projects.motd.note': 'CLI 零依赖；桌面版需 Java 17+；Android 需 Android 8+，装 APK',
+  'projects.motd.note': 'CLI needs no runtime deps; desktop needs Java 17+; Android needs 8.0+ (APK)',
   'projects.motd.d': 'Minecraft server MOTD viewer: CLI, local web UI, JavaFX desktop and Android — zero runtime dependencies.',
   'projects.ftm.d': 'Launch Minecraft (Fabric / vanilla) straight from the terminal, no launcher GUI.',
   'projects.dotfiles.d': 'Arch Linux desktop config: Niri + MangoWM + Waybar + Kitty + Zsh.',

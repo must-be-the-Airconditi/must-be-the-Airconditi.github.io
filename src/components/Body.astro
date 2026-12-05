@@ -6,7 +6,7 @@ const { lang } = Astro.props;
 const tr = t(lang);
 const gh = 'https://github.com/must-be-the-Airconditi';
 const projects = [
-  { name: 'mc-motd', href: `${gh}/mc-motd`, site: 'https://must-be-the-airconditi.github.io/mc-motd/', desc: tr('projects.motd.d'), lang: 'JavaScript · JavaFX · Kotlin', note: tr('projects.motd.note') },
+  { name: 'mc-motd', href: `${gh}/mc-motd`, site: lang === 'en' ? 'https://must-be-the-airconditi.github.io/mc-motd/en/' : 'https://must-be-the-airconditi.github.io/mc-motd/', desc: tr('projects.motd.d'), lang: 'JavaScript · JavaFX · Kotlin', note: tr('projects.motd.note') },
   { name: 'from-terminal-to-Minecraft', href: `${gh}/from-terminal-to-Minecraft`, desc: tr('projects.ftm.d'), lang: 'Python' },
   { name: 'dotfiles', href: `${gh}/dotfiles`, desc: tr('projects.dotfiles.d'), lang: 'Shell' },
   { name: 'awesome-minecraft', href: `${gh}/awesome-minecraft`, desc: tr('projects.awesome.d'), lang: 'Markdown' },
