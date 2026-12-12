@@ -1,4 +1,5 @@
 ---
+import PodcastSection from './PodcastSection.astro';
 import type { Lang } from '../i18n';
 import { t } from '../i18n';
 interface Props { lang: Lang }
@@ -65,6 +66,8 @@ const stack = ['Python', 'Shell', 'JavaScript', 'TypeScript', 'Kotlin', 'Java', 
       ))}
     </div>
   </section>
+
+  <PodcastSection lang={lang} />
 
   <section id="contact" class="section">
     <h2>{tr('contact.title')}</h2>

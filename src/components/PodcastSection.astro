@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import Comments from './Comments.astro';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const zh = lang !== 'en';
+
+const notes = (await getCollection('notes')).sort((a, b) => (a.data.date < b.data.date ? 1 : -1)).slice(0, 5);
+const base = zh ? '/notes' : '/en/notes';
+---
+<section id="podcast" class="section">
+  <div>
+    <h2>{zh ? '博客' : 'Blog'}</h2>
+    <p class="lead">
+      {zh
+        ? '想到什么就写一篇，没有固定更新频率。下面可以直接留言，不用注册。'
+        : 'Posts whenever something comes to mind — no fixed schedule. Leave a comment below, no signup.'}
+    </p>
+
+    <ol class="episodes">
+      {notes.map((n) => (
+        <li>
+          <a href={`${base}/${n.id}/`}>
+            <span class="ep-title">{n.data.title}</span>
+            <span class="ep-date">{n.data.date}</span>
+            {n.data.summary && <span class="ep-sum">{n.data.summary}</span>}
+          </a>
+        </li>
+      ))}
+    </ol>
+
+    <Comments slug="podcast" lang={lang} />
+  </div>
+</section>
+
+<style>
+  h2 { font-size: clamp(22px, 3vw, 30px); margin: 0 0 22px; }
+  .lead { color: var(--muted); margin: 0 0 22px; max-width: 640px; }
+  .episodes { list-style: none; padding: 0; margin: 0 0 .5rem; display: grid; gap: .6rem; }
+  .episodes a { display: grid; gap: .15rem; text-decoration: none; color: var(--text); border: 1px solid var(--outline); border-radius: 12px; padding: .75rem .9rem; background: var(--surface-2); }
+  .episodes a:hover { border-color: var(--accent); }
+  .ep-title { font-weight: 600; }
+  .ep-date { color: var(--muted); font-size: .8rem; }
+  .ep-sum { color: var(--muted); font-size: .9rem; }
+</style>
