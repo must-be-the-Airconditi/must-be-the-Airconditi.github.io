@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+
+const notes = (await getCollection('notes')).sort((a, b) => (a.data.date < b.data.date ? 1 : -1));
+---
+<Base lang="en" title="Notes · must-be-the-Airconditi" desc="Posts and logs about things I tinker with.">
+  <main class="wrap">
+    <h1>Notes</h1>
+    <p class="lead">Posts and logs (written in Chinese) — each one accepts comments.</p>
+    <ul class="post-list">
+      {notes.map((n) => (
+        <li>
+          <a href={`/en/notes/${n.id}/`}>{n.data.title}</a>
+          <time>{n.data.date}</time>
+          {n.data.summary && <p>{n.data.summary}</p>}
+        </li>
+      ))}
+    </ul>
+    <p class="back"><a href="/en/">← Home</a></p>
+  </main>
+</Base>
+
+<style>
+  .wrap { max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
+  .lead { color: var(--muted); margin: 0 0 1.5rem; }
+  .post-list { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  .post-list li { border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem; background: var(--panel); }
+  .post-list a { font-weight: 600; text-decoration: none; color: var(--fg); }
+  .post-list time { margin-left: .6rem; color: var(--muted); font-size: .85rem; }
+  .post-list p { margin: .35rem 0 0; color: var(--muted); font-size: .92rem; }
+  .back { margin-top: 2rem; color: var(--muted); }
+</style>

@@ -1,0 +1,33 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Comments from '../../components/Comments.astro';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  return notes.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: CollectionEntry<'notes'> };
+const { Content } = await render(entry);
+---
+<Base lang="zh" title={entry.data.title + ' · must-be-the-Airconditi'} desc={entry.data.summary || entry.data.title}>
+  <main class="wrap">
+    <article>
+      <h1>{entry.data.title}</h1>
+      <time>{entry.data.date}</time>
+      <Content />
+    </article>
+    <Comments slug={entry.id} lang="zh" />
+    <p class="back"><a href="/notes/">← 所有笔记</a></p>
+  </main>
+</Base>
+
+<style>
+  .wrap { max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .35rem; }
+  article time { color: var(--muted); font-size: .85rem; }
+  article :global(p) { line-height: 1.75; }
+  article :global(code) { background: var(--panel); padding: .1rem .3rem; border-radius: 5px; }
+  .back { margin-top: 2rem; color: var(--muted); }
+</style>

@@ -1,7 +1,7 @@
 export type Lang = 'zh' | 'en';
 
 const zh = {
-  'nav.projects': '项目', 'nav.about': '关于', 'nav.contact': '联系',
+  'nav.projects': '项目', 'nav.about': '关于', 'nav.contact': '联系', 'nav.notes': '笔记',
   'hero.hello': '你好，我是',
   'hero.tagline': '折腾 Minecraft 小工具和 Linux 桌面的普通人',
   'hero.sub': '喜欢把东西做成零依赖、开箱即用；用 Arch，写 Python / Shell / JS，命令行、网页、桌面端都碰过。',
@@ -29,7 +29,7 @@ const zh = {
 };
 
 const en: typeof zh = {
-  'nav.projects': 'Projects', 'nav.about': 'About', 'nav.contact': 'Contact',
+  'nav.projects': 'Projects', 'nav.about': 'About', 'nav.contact': 'Contact', 'nav.notes': 'Notes',
   'hero.hello': "Hi, I'm",
   'hero.tagline': 'A human tinkering with Minecraft tools and Linux desktops',
   'hero.sub': 'I like things with zero dependencies that just work. Arch user, writing Python / Shell / JS — CLI, web and desktop.',
