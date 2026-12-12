@@ -27,3 +27,8 @@ create policy "anyone can insert" on public.comments
   );
 
 -- 不开放 update / delete（想删自己的留言，以后再加 RPC 校验 password_hash）
+
+-- 给前端角色授权（Supabase 默认不一定自动 grant，缺了会报 42501 permission denied）
+grant usage on schema public to anon, authenticated;
+grant select, insert on public.comments to anon, authenticated;
+grant usage, select on sequence public.comments_id_seq to anon, authenticated;
